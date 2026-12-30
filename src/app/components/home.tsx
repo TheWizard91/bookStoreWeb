@@ -1,4 +1,4 @@
-import Device from "../../helpers/index.ts"
+import Device from "../../helpers/index"
 import Login from "../login/page";
 
 import {AuthProvider} from "../context/authcontext.js"

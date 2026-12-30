@@ -1,50 +1,57 @@
 "use client";
 
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import Link from 'next/link';
 import { useState, useEffect } from "react"
+import type { ChangeEvent, FormEvent, MouseEvent } from "react"
 
 function Login () {
 
     /**
-     * post: Login into accout.
+     * post: Login into account.
      */
 
-    const [email, setEmail] = useState();
-    const [password, setPassword] = useState();
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
     const [loading, setLoading] = useState();
     let href = "/dashboard/"
-    const router = useRouter(href)
+    const router = useRouter()
+    const pathname = usePathname()
     const style = {
         marginRight: 10,
-        color: router.asPath === href ? 'red' : 'black',
+        color: pathname === href ? 'red' : 'black',
       }
 
-    async function handleOnSubmit() {
+    async function handleOnSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault()
-        cosole.log("submitted it.");
+        console.log("submitted it.");
     }
 
-    const handleOnChangeEmail = (e) => {
+    const handleOnChangeEmail = (e: ChangeEvent<HTMLInputElement>) => {
         e.preventDefault();
         setEmail(e.target.value);
         console.log("emailIs:", e.target.value);
     }
 
-    const handleOnChangePassword = (e) => {
+    const handleOnChangePassword = (e: ChangeEvent<HTMLInputElement>) => {
         e.preventDefault();
         setPassword(e.target.value);
         console.log("password:", e.target.value);
     }
 
-    const handleOnLoginButton = (e) => {
+    const handleOnLoginButton = (e: MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         router.push(href);
     }
 
     return (
         <center>
-            <div id="loginCard" className="card" style={{width:"500px", marginTop:"200px"}}>
+            <div id="loginCard"
+                 className="card"
+                 style={{
+                     width: "min(500px, calc(100% - 32px))",
+                     margin: "clamp(24px, 10vh, 200px) auto 0",
+                 }}>
                 <form className="ui container large form">
                     <h2 className="header">Login</h2>
                     <div className="field">

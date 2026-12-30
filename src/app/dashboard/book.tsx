@@ -5,16 +5,18 @@ import { Tooltip } from "@nextui-org/react";
 import { Card, CardHeader, CardBody, CardFooter } from "@nextui-org/card";
 
 import { useEffect, useState, useRef } from "react";
+import type { MouseEvent } from "react";
 
 // HeroUI
 // import {Tooltip} from "@heroui/tooltip";
 
-import { useBook } from "../../hooks/usebook";
 import { BookData } from "../classes/dataclasses/bookData";
-import { ClickedBook } from "../clickedbook/page";
+import ClickedBook from "../clickedbook/page";
+
+export type LibraryBook = (typeof import("../../../public/fulllibraryofbooks.json"))[number];
 
 /* eslint-disable @next/next/no-img-element */
-const Book = ({ book, index }) => {
+const Book = ({ book }: { book: LibraryBook }) => {
 
     /**
      * pre: bookCbooks.json
@@ -56,26 +58,25 @@ const Book = ({ book, index }) => {
         }
     }
 
-    const createQueryString=(name,value)=>{
+    const createQueryString = (name: string, value: string) => {
         const params=new URLSearchParams();
         params.set(name,value);
         return params.toString();
     }
 
-    const handleSelectedBook = (e) => {
+    const handleSelectedBook = (e: MouseEvent<HTMLImageElement>) => {
         e.preventDefault();
         router.push(href+"?"+createQueryString("book",JSON.stringify(bookData)))
     }
 
     return (
         <center>
-            <div className="card" style={{borderRadius:"15px"}}>
+            <div className="book-card">
 
                 <Tooltip 
                     showArrow={true}
                     key={book["title"]}
                     placement="top"
-                    radius={"50px"}
                     color={"primary"}
                     style={{borderRadius:"15px"}}
                     delay={100}
@@ -118,11 +119,10 @@ const Book = ({ book, index }) => {
                             className="ui image" 
                             src={img.current ? img.current : stockImage} 
                             style={{
-                                height:"150px", 
-                                width:"100px",
-                                borderRadius:"15px",
-                                border:"2px solid #8EACCD",
-                                padding:"2px",
+                                height: "auto",
+                                width: "100%",
+                                aspectRatio: "2 / 3",
+                                objectFit: "cover",
                             }}
                             alt="books image" 
                             onClick={handleSelectedBook}

@@ -1,12 +1,20 @@
+import type { SVGProps } from "react";
+
+type LeftIconProps = SVGProps<SVGSVGElement> & {
+    filled?: boolean;
+    size?: number | string;
+    label?: string;
+};
+
 export const LeftIcon = ({
     fill = "currentColor",
-    filled,
+    filled = false,
     size,
     height,
     width,
     label,
     ...props
-}) => {
+}: LeftIconProps) => {
     return (
         <svg 
             width={size || width || 40}

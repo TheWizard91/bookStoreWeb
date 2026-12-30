@@ -2,29 +2,29 @@ export class BookData {
     id: number;
     title: string
     author: string;
-    publicationYear: number;
+    publicationYear: number | string;
     genres: string[];
     description: string;
     coverImage: string;
     longDescription: string;
     localCoverImagePath: string;
     stockCoverImagePath: string;
-    price: number;
-    rates: number
+    price: number | string;
+    rates: number | string
 
     constructor (
         id: number,
         title: string,
         author: string,
-        publicationYear: number,
+        publicationYear: number | string,
         genres: string[],
         description: string,
         coverImage: string,
         longDescription: string,
         localCoverImagePath: string,
         stockCoverImagePath: string,
-        price: number,
-        rates: number) {
+        price: number | string,
+        rates: number | string) {
             this.id = id;
             this.title = title;
             this.author = author;

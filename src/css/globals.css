@@ -1,6 +1,7 @@
 .ui.main.container {
-  width: 1000px !important;
-  font-family: "Amiri";
+  width: calc(100% - 32px) !important;
+  max-width: 1000px;
+  font-family: "Amiri", serif;
 }
 
 .themeFontColor {
@@ -17,25 +18,22 @@ tr {
   margin: 50px 20px 20px 20px;
 }
 
-#booksSegmentForMyLibrary {
-  display: flex;
-  justify-content: space-between /*center*/;
-  align-items: center;
-  align-content: center;
-  flex-wrap: wrap;
-}
+@media (max-width: 600px) {
+  #booksSegmentForMyLibrary,
+  #booksSegmentForBestSellerBooks {
+    justify-content: center;
+    gap: 12px;
+  }
 
-#booksSegmentForBestSellerBooks{
-  display: flex;
-  justify-content: space-between/*center*/;
-  align-items: center;
-  align-content: center;
-  flex-wrap: wrap;
+  #leftButton,
+  #rightButton {
+    margin: 0;
+  }
 }
 
 #myLibrarySegment {
-  margin-left: "30px";
-  margin-Right: "30px";
+  margin-left: 30px;
+  margin-Right: 30px;
   display: flex;
   justify-content: flex-start;
   flex-direction: row;
@@ -43,40 +41,74 @@ tr {
 }
 
 #leftButton, #rightButton {
-  margin-left: 20px;
-  margin-right: 20px;
+  margin-left: 0;
+  margin-right: 0;
 }
 
-/* 
-body {
-  background: black;
-  color: white;
+/*#booksSegmentForMyLibrary,*/
+/*#booksSegmentForBestSellerBooks {*/
+/*  position: relative;*/
+/*  display: flex;*/
+/*  flex-wrap: wrap;*/
+/*  align-items: center;*/
+/*  justify-content: center;*/
+/*  gap: 12px;*/
+/*  width: 100%;*/
+/*  box-sizing: border-box;*/
+/*  padding: 0 48px;*/
+/*}*/
+
+#leftButton,
+#rightButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
 }
 
-.container {
-  width: 100%;
-  max-width: 800px;
-  margin: auto;
+#leftButton { left: 0; }
+#rightButton { right: 0; }
+
+#mainBody {
+  width: min(1400px, calc(100% - 32px));
+  margin: 0 auto;
 }
 
-.list {
-  border: 1px solid #fff;
-  padding: 5px;
+#leftButton { left: 0; }
+#rightButton { right: 0; }
+
+
+#booksSegmentForMyLibrary,
+#booksSegmentForBestSellerBooks {
+  display: block;
+  padding: 0;
 }
 
-.pagination {
+.book-row {
   display: flex;
-  border: 1px solid #fff;
-  justify-content: space-between;
-  padding: 20px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
 }
 
-.pagination button {
-  padding: 10px;
+.book-covers {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
 }
 
-.active {
-  background: black;
-  color: #fff;
-  border: 1px solid #fff;
-} */
+.book-card {
+  width: min(100%, 100px);
+  box-sizing: border-box;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #d1d5db;
+  border-radius: 15px;
+}
+
+.book-card .ui.image {
+  display: block;
+  max-width: 100%;
+}

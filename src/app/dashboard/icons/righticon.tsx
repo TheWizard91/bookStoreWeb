@@ -1,12 +1,20 @@
+import type { SVGProps } from "react";
+
+type RightIconProps = SVGProps<SVGSVGElement> & {
+    filled?: boolean;
+    size?: number | string;
+    label?: string;
+};
+
 export const RightIcon = ({
     fill = "currentColor",
-    filled,
+    filled = false,
     size,
     height,
     width,
     label,
     ...props
-}) => {
+}: RightIconProps) => {
     return (
         <svg 
             width={size || width || 40}
